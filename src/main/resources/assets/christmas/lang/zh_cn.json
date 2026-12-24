@@ -1,0 +1,9 @@
+{
+  "itemGroup.christmas": "圣诞节",
+  "item.christmas.gift_box": "礼物盒",
+  "block.christmas.stocking": "圣诞袜",
+  "item.christmas.hot_cocoa": "热可可",
+  "tooltip.christmas.gift.empty": "另一只手拿着物品，右键包起来",
+  "tooltip.christmas.gift.full": "右键打开",
+  "message.christmas.stocking.empty": "袜子是空的，睡一觉再来看看"
+}

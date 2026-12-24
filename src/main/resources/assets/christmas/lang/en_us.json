@@ -1,0 +1,9 @@
+{
+  "itemGroup.christmas": "Christmas",
+  "item.christmas.gift_box": "Gift Box",
+  "block.christmas.stocking": "Christmas Stocking",
+  "item.christmas.hot_cocoa": "Hot Cocoa",
+  "tooltip.christmas.gift.empty": "Hold an item in your other hand and right-click to wrap it",
+  "tooltip.christmas.gift.full": "Right-click to open",
+  "message.christmas.stocking.empty": "The stocking is empty. Sleep and check again."
+}
