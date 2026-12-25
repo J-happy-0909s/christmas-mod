@@ -12,5 +12,15 @@
   "item.christmas.red_bauble": "紅色彩球",
   "item.christmas.gold_bauble": "金色彩球",
   "item.christmas.blue_bauble": "藍色彩球",
-  "item.christmas.string_lights": "聖誕燈串"
+  "item.christmas.string_lights": "聖誕燈串",
+  "block.christmas.mini_tree": "聖誕小樹",
+  "item.christmas.short_string_lights": "短聖誕燈串",
+  "item.christmas.long_string_lights": "長聖誕燈串",
+  "block.christmas.hanging_red_bauble": "紅色彩球",
+  "block.christmas.hanging_gold_bauble": "金色彩球",
+  "block.christmas.hanging_blue_bauble": "藍色彩球",
+  "entity.christmas.string_lights": "聖誕燈串",
+  "tooltip.christmas.lights": "Shift＋右鍵點兩處拉線（最長 %s 格）",
+  "message.christmas.lights.too_far": "太遠了（最長 %s 格）",
+  "message.christmas.lights.next": "可以繼續點下一處；Shift＋右鍵點空氣結束"
 }

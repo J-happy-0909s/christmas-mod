@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "christmas:block/hanging_gold_side"
+    },
+    "facing=east": {
+      "model": "christmas:block/hanging_gold_side",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "christmas:block/hanging_gold_side",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "christmas:block/hanging_gold_side",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "christmas:block/hanging_gold_up"
+    },
+    "facing=down": {
+      "model": "christmas:block/hanging_gold_down"
+    }
+  }
+}

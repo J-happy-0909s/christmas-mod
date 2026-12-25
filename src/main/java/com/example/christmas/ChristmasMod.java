@@ -2,6 +2,9 @@ package com.example.christmas;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -25,6 +28,8 @@ public class ChristmasMod {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, ID);
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
 
+    public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, ID);
+
     public static final RegistryObject<Block> STOCKING = BLOCKS.register("stocking", () -> new StockingBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.5F)
                     .sound(SoundType.WOOL).noCollission().noOcclusion()));
@@ -46,7 +51,27 @@ public class ChristmasMod {
     public static final RegistryObject<Item> RED_BAUBLE = ornamentItem("red_bauble", Decor.RED);
     public static final RegistryObject<Item> GOLD_BAUBLE = ornamentItem("gold_bauble", Decor.GOLD);
     public static final RegistryObject<Item> BLUE_BAUBLE = ornamentItem("blue_bauble", Decor.BLUE);
-    public static final RegistryObject<Item> STRING_LIGHTS = ornamentItem("string_lights", Decor.LIGHTS);
+    public static final RegistryObject<Item> STRING_LIGHTS = ITEMS.register("string_lights",
+            () -> new StringLightsItem(12, true, new Item.Properties()));
+    public static final RegistryObject<Item> SHORT_LIGHTS = ITEMS.register("short_string_lights",
+            () -> new StringLightsItem(6, false, new Item.Properties()));
+    public static final RegistryObject<Item> LONG_LIGHTS = ITEMS.register("long_string_lights",
+            () -> new StringLightsItem(24, false, new Item.Properties()));
+
+    public static final RegistryObject<Block> HANGING_RED = hanging("hanging_red_bauble", RED_BAUBLE);
+    public static final RegistryObject<Block> HANGING_GOLD = hanging("hanging_gold_bauble", GOLD_BAUBLE);
+    public static final RegistryObject<Block> HANGING_BLUE = hanging("hanging_blue_bauble", BLUE_BAUBLE);
+
+    public static final RegistryObject<Block> MINI_TREE = BLOCKS.register("mini_tree",
+            () -> new MiniTreeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.3F)
+                    .sound(SoundType.GRASS).noOcclusion()
+                    .lightLevel(state -> state.getValue(MiniTreeBlock.DECOR) == Decor.LIGHTS ? 12 : 0)));
+    public static final RegistryObject<Item> MINI_TREE_ITEM = ITEMS.register("mini_tree",
+            () -> new DoubleHighBlockItem(MINI_TREE.get(), new Item.Properties()));
+
+    public static final RegistryObject<EntityType<StringLightsEntity>> LIGHTS_ENTITY = ENTITIES.register("string_lights",
+            () -> EntityType.Builder.<StringLightsEntity>of(StringLightsEntity::new, MobCategory.MISC)
+                    .sized(0.25F, 0.25F).clientTrackingRange(8).updateInterval(20).build("christmas:string_lights"));
 
     public static final RegistryObject<Item> STOCKING_ITEM = ITEMS.register("stocking",
             () -> new BlockItem(STOCKING.get(), new Item.Properties()));
@@ -68,7 +93,10 @@ public class ChristmasMod {
                 output.accept(RED_BAUBLE.get());
                 output.accept(GOLD_BAUBLE.get());
                 output.accept(BLUE_BAUBLE.get());
+                output.accept(SHORT_LIGHTS.get());
                 output.accept(STRING_LIGHTS.get());
+                output.accept(LONG_LIGHTS.get());
+                output.accept(MINI_TREE_ITEM.get());
             })
             .build());
 
@@ -78,6 +106,20 @@ public class ChristmasMod {
 
     private static RegistryObject<Item> ornamentItem(String name, Decor decor) {
         return ITEMS.register(name, () -> new OrnamentItem(decor, new Item.Properties()));
+    }
+
+    private static RegistryObject<Block> hanging(String name, RegistryObject<Item> item) {
+        return BLOCKS.register(name, () -> new HangingBaubleBlock(item,
+                BlockBehaviour.Properties.of().instabreak().sound(SoundType.GLASS).noCollission()
+                        .noOcclusion().lightLevel(state -> 8)));
+    }
+
+    public static Block hangingBauble(Decor decor) {
+        return switch (decor) {
+            case RED -> HANGING_RED.get();
+            case GOLD -> HANGING_GOLD.get();
+            default -> HANGING_BLUE.get();
+        };
     }
 
     public static Item ornament(Decor decor) {
@@ -94,5 +136,6 @@ public class ChristmasMod {
         BLOCKS.register(bus);
         ITEMS.register(bus);
         TABS.register(bus);
+        ENTITIES.register(bus);
     }
 }

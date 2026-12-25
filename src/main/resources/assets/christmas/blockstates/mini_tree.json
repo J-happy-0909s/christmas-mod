@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "decor=none,half=lower": {
+      "model": "christmas:block/mini_tree_lower_none"
+    },
+    "decor=red,half=lower": {
+      "model": "christmas:block/mini_tree_lower_red"
+    },
+    "decor=gold,half=lower": {
+      "model": "christmas:block/mini_tree_lower_gold"
+    },
+    "decor=blue,half=lower": {
+      "model": "christmas:block/mini_tree_lower_blue"
+    },
+    "decor=lights,half=lower": {
+      "model": "christmas:block/mini_tree_lower_lights"
+    },
+    "decor=none,half=upper": {
+      "model": "christmas:block/mini_tree_upper_none"
+    },
+    "decor=red,half=upper": {
+      "model": "christmas:block/mini_tree_upper_red"
+    },
+    "decor=gold,half=upper": {
+      "model": "christmas:block/mini_tree_upper_gold"
+    },
+    "decor=blue,half=upper": {
+      "model": "christmas:block/mini_tree_upper_blue"
+    },
+    "decor=lights,half=upper": {
+      "model": "christmas:block/mini_tree_upper_lights"
+    }
+  }
+}

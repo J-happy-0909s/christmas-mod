@@ -15,9 +15,10 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class ChristmasSaplingBlock extends BushBlock implements BonemealableBlock {
-    // Canopy radius for heights 1..6 above the sapling position.
-    private static final int[] RADIUS = {3, 2, 2, 1, 1, 0};
-    private static final int TRUNK = 5;
+    // Canopy radius per layer, measured from the middle of the 2x2 trunk.
+    private static final double[] MEDIUM = {3.0, 2.2, 2.6, 1.8, 2.0, 1.2, 1.2, 0.8, 0.8};
+    private static final double[] LARGE =
+            {6.0, 5.0, 5.4, 4.3, 4.8, 3.7, 4.0, 2.9, 3.2, 2.2, 2.4, 1.6, 1.2, 0.8, 0.8};
 
     public ChristmasSaplingBlock(Properties properties) {
         super(properties);
@@ -50,44 +51,67 @@ public class ChristmasSaplingBlock extends BushBlock implements BonemealableBloc
         grow(level, pos);
     }
 
-    /** Grows only when every block of the tree has room; never overwrites builds. */
-    private void grow(ServerLevel level, BlockPos base) {
-        if (!hasRoom(level, base)) {
-            return;
-        }
-        BlockState leaves = ChristmasMod.FESTIVE_LEAVES.get().defaultBlockState();
-        for (int i = 0; i < RADIUS.length; i++) {
-            int y = i + 1;
-            int r = RADIUS[i];
-            for (int x = -r; x <= r; x++) {
-                for (int z = -r; z <= r; z++) {
-                    boolean corner = r > 0 && Math.abs(x) == r && Math.abs(z) == r;
-                    if (!corner && !(x == 0 && z == 0 && y < TRUNK)) {
-                        level.setBlock(base.offset(x, y, z), leaves, Block.UPDATE_ALL);
-                    }
+    /** Four saplings in a square grow the large tree, otherwise the medium one. */
+    private void grow(ServerLevel level, BlockPos pos) {
+        for (int x = -1; x <= 0; x++) {
+            for (int z = -1; z <= 0; z++) {
+                BlockPos base = pos.offset(x, 0, z);
+                if (level.getBlockState(base).is(this) && level.getBlockState(base.east()).is(this)
+                        && level.getBlockState(base.south()).is(this)
+                        && level.getBlockState(base.south().east()).is(this)) {
+                    plant(level, base, LARGE, 2);
+                    return;
                 }
             }
         }
-        for (int y = 0; y < TRUNK; y++) {
-            level.setBlock(base.above(y), Blocks.SPRUCE_LOG.defaultBlockState(), Block.UPDATE_ALL);
-        }
+        plant(level, pos, MEDIUM, 1);
     }
 
-    private boolean hasRoom(ServerLevel level, BlockPos base) {
-        if (base.getY() + RADIUS.length >= level.getMaxBuildHeight()) {
-            return false;
+    private static boolean inside(int x, int z, double radius) {
+        double dx = x - 0.5;
+        double dz = z - 0.5;
+        return dx * dx + dz * dz <= radius * radius;
+    }
+
+    private static boolean isTrunk(int x, int z) {
+        return (x == 0 || x == 1) && (z == 0 || z == 1);
+    }
+
+    /** Grows only when the whole tree has room; never overwrites builds. */
+    private void plant(ServerLevel level, BlockPos base, double[] layers, int start) {
+        int height = start + layers.length;
+        int trunk = height - 3;
+        if (base.getY() + height >= level.getMaxBuildHeight()) {
+            return;
         }
-        for (int i = 0; i < RADIUS.length; i++) {
-            int r = RADIUS[i];
-            for (int x = -r; x <= r; x++) {
-                for (int z = -r; z <= r; z++) {
-                    boolean corner = r > 0 && Math.abs(x) == r && Math.abs(z) == r;
-                    if (!corner && !level.getBlockState(base.offset(x, i + 1, z)).canBeReplaced()) {
-                        return false;
+        for (int y = 0; y < height; y++) {
+            double radius = y < start ? 0 : layers[y - start];
+            for (int x = -5; x <= 6; x++) {
+                for (int z = -5; z <= 6; z++) {
+                    boolean used = (isTrunk(x, z) && y < trunk) || inside(x, z, radius);
+                    BlockState there = level.getBlockState(base.offset(x, y, z));
+                    if (used && !there.canBeReplaced() && !there.is(this)) {
+                        return;
                     }
                 }
             }
         }
-        return true;
+        BlockState leaves = ChristmasMod.FESTIVE_LEAVES.get().defaultBlockState();
+        for (int i = 0; i < layers.length; i++) {
+            for (int x = -5; x <= 6; x++) {
+                for (int z = -5; z <= 6; z++) {
+                    if (inside(x, z, layers[i])) {
+                        level.setBlock(base.offset(x, start + i, z), leaves, Block.UPDATE_ALL);
+                    }
+                }
+            }
+        }
+        for (int y = 0; y < trunk; y++) {
+            for (int x = 0; x <= 1; x++) {
+                for (int z = 0; z <= 1; z++) {
+                    level.setBlock(base.offset(x, y, z), Blocks.SPRUCE_LOG.defaultBlockState(), Block.UPDATE_ALL);
+                }
+            }
+        }
     }
 }

@@ -12,5 +12,15 @@
   "item.christmas.red_bauble": "Red Bauble",
   "item.christmas.gold_bauble": "Gold Bauble",
   "item.christmas.blue_bauble": "Blue Bauble",
-  "item.christmas.string_lights": "String Lights"
+  "item.christmas.string_lights": "String Lights",
+  "block.christmas.mini_tree": "Mini Christmas Tree",
+  "item.christmas.short_string_lights": "Short String Lights",
+  "item.christmas.long_string_lights": "Long String Lights",
+  "block.christmas.hanging_red_bauble": "Red Bauble",
+  "block.christmas.hanging_gold_bauble": "Gold Bauble",
+  "block.christmas.hanging_blue_bauble": "Blue Bauble",
+  "entity.christmas.string_lights": "String Lights",
+  "tooltip.christmas.lights": "Shift + right-click two points (max %s blocks)",
+  "message.christmas.lights.too_far": "Too far (max %s blocks)",
+  "message.christmas.lights.next": "Pick the next point. Shift + right-click the air to stop."
 }
