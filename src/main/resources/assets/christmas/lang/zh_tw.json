@@ -5,5 +5,12 @@
   "item.christmas.hot_cocoa": "熱可可",
   "tooltip.christmas.gift.empty": "另一隻手拿著物品，按右鍵包起來",
   "tooltip.christmas.gift.full": "按右鍵打開",
-  "message.christmas.stocking.empty": "襪子是空的，睡一覺再來看看"
+  "message.christmas.stocking.empty": "襪子是空的，睡一覺再來看看",
+  "block.christmas.festive_leaves": "聖誕樹葉",
+  "block.christmas.christmas_sapling": "聖誕樹苗",
+  "block.christmas.tree_star": "樹頂星星",
+  "item.christmas.red_bauble": "紅色彩球",
+  "item.christmas.gold_bauble": "金色彩球",
+  "item.christmas.blue_bauble": "藍色彩球",
+  "item.christmas.string_lights": "聖誕燈串"
 }

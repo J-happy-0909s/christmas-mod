@@ -29,6 +29,25 @@ public class ChristmasMod {
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.5F)
                     .sound(SoundType.WOOL).noCollission().noOcclusion()));
 
+    public static final RegistryObject<Block> FESTIVE_LEAVES = BLOCKS.register("festive_leaves",
+            () -> new FestiveLeavesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F)
+                    .sound(SoundType.GRASS).noOcclusion()
+                    .lightLevel(state -> state.getValue(FestiveLeavesBlock.DECOR) == Decor.LIGHTS ? 12 : 0)));
+    public static final RegistryObject<Block> SAPLING = BLOCKS.register("christmas_sapling",
+            () -> new ChristmasSaplingBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT)
+                    .noCollission().randomTicks().instabreak().sound(SoundType.GRASS)));
+    public static final RegistryObject<Block> TREE_STAR = BLOCKS.register("tree_star",
+            () -> new TreeStarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).instabreak()
+                    .sound(SoundType.AMETHYST).noCollission().noOcclusion().lightLevel(state -> 14)));
+
+    public static final RegistryObject<Item> FESTIVE_LEAVES_ITEM = blockItem("festive_leaves", FESTIVE_LEAVES);
+    public static final RegistryObject<Item> SAPLING_ITEM = blockItem("christmas_sapling", SAPLING);
+    public static final RegistryObject<Item> TREE_STAR_ITEM = blockItem("tree_star", TREE_STAR);
+    public static final RegistryObject<Item> RED_BAUBLE = ornamentItem("red_bauble", Decor.RED);
+    public static final RegistryObject<Item> GOLD_BAUBLE = ornamentItem("gold_bauble", Decor.GOLD);
+    public static final RegistryObject<Item> BLUE_BAUBLE = ornamentItem("blue_bauble", Decor.BLUE);
+    public static final RegistryObject<Item> STRING_LIGHTS = ornamentItem("string_lights", Decor.LIGHTS);
+
     public static final RegistryObject<Item> STOCKING_ITEM = ITEMS.register("stocking",
             () -> new BlockItem(STOCKING.get(), new Item.Properties()));
     public static final RegistryObject<Item> GIFT_BOX = ITEMS.register("gift_box",
@@ -43,8 +62,32 @@ public class ChristmasMod {
                 output.accept(GIFT_BOX.get());
                 output.accept(STOCKING_ITEM.get());
                 output.accept(HOT_COCOA.get());
+                output.accept(SAPLING_ITEM.get());
+                output.accept(FESTIVE_LEAVES_ITEM.get());
+                output.accept(TREE_STAR_ITEM.get());
+                output.accept(RED_BAUBLE.get());
+                output.accept(GOLD_BAUBLE.get());
+                output.accept(BLUE_BAUBLE.get());
+                output.accept(STRING_LIGHTS.get());
             })
             .build());
+
+    private static RegistryObject<Item> blockItem(String name, RegistryObject<Block> block) {
+        return ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
+    }
+
+    private static RegistryObject<Item> ornamentItem(String name, Decor decor) {
+        return ITEMS.register(name, () -> new OrnamentItem(decor, new Item.Properties()));
+    }
+
+    public static Item ornament(Decor decor) {
+        return switch (decor) {
+            case RED -> RED_BAUBLE.get();
+            case GOLD -> GOLD_BAUBLE.get();
+            case BLUE -> BLUE_BAUBLE.get();
+            default -> STRING_LIGHTS.get();
+        };
+    }
 
     public ChristmasMod() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();

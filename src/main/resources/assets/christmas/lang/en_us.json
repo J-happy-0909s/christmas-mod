@@ -5,5 +5,12 @@
   "item.christmas.hot_cocoa": "Hot Cocoa",
   "tooltip.christmas.gift.empty": "Hold an item in your other hand and right-click to wrap it",
   "tooltip.christmas.gift.full": "Right-click to open",
-  "message.christmas.stocking.empty": "The stocking is empty. Sleep and check again."
+  "message.christmas.stocking.empty": "The stocking is empty. Sleep and check again.",
+  "block.christmas.festive_leaves": "Festive Leaves",
+  "block.christmas.christmas_sapling": "Christmas Sapling",
+  "block.christmas.tree_star": "Tree Star",
+  "item.christmas.red_bauble": "Red Bauble",
+  "item.christmas.gold_bauble": "Gold Bauble",
+  "item.christmas.blue_bauble": "Blue Bauble",
+  "item.christmas.string_lights": "String Lights"
 }

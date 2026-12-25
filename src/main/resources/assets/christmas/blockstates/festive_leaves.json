@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "decor=none": {
+      "model": "christmas:block/festive_leaves"
+    },
+    "decor=red": {
+      "model": "christmas:block/festive_leaves_red"
+    },
+    "decor=gold": {
+      "model": "christmas:block/festive_leaves_gold"
+    },
+    "decor=blue": {
+      "model": "christmas:block/festive_leaves_blue"
+    },
+    "decor=lights": {
+      "model": "christmas:block/festive_leaves_lights"
+    }
+  }
+}

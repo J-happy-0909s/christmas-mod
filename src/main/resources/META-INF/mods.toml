@@ -3,7 +3,7 @@ loaderVersion="[47,)"
 license="All Rights Reserved"
 [[mods]]
 modId="christmas"
-version="0.2.0"
+version="0.3.0"
 displayName="Christmas Snow"
 description="Snow, footprints, gifts and hot cocoa."
 [[dependencies.christmas]]
