@@ -22,5 +22,10 @@
   "entity.christmas.string_lights": "聖誕燈串",
   "tooltip.christmas.lights": "Shift＋右鍵點兩處拉線（最長 %s 格）",
   "message.christmas.lights.too_far": "太遠了（最長 %s 格）",
-  "message.christmas.lights.next": "可以繼續點下一處；Shift＋右鍵點空氣結束"
+  "message.christmas.lights.next": "可以繼續點下一處；Shift＋右鍵點空氣結束",
+  "item.christmas.big_snowball": "大雪球",
+  "item.christmas.sleigh_bell": "雪橇鈴鐺",
+  "entity.christmas.big_snowball": "大雪球",
+  "entity.christmas.santa_sleigh": "聖誕老人的雪橇",
+  "message.christmas.bell.day": "聖誕老人只在晚上來"
 }

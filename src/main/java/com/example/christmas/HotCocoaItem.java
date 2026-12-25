@@ -37,6 +37,7 @@ public class HotCocoaItem extends Item {
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         if (!level.isClientSide) {
             entity.setTicksFrozen(0);
+            entity.getPersistentData().putLong(WinterEvents.WARM_UNTIL, level.getGameTime() + 20 * 120);
             entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 0));
             entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 0));
         }

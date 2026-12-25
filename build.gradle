@@ -1,7 +1,7 @@
 plugins {
     id 'net.minecraftforge.gradle' version '[6.0,6.2)'
 }
-version = '0.4.0'
+version = '0.5.0'
 group = 'com.example.christmas'
 base { archivesName = 'christmas-1.20.1-forge' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)

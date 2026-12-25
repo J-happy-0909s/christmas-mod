@@ -80,6 +80,17 @@ public class ChristmasMod {
     public static final RegistryObject<Item> HOT_COCOA = ITEMS.register("hot_cocoa",
             () -> new HotCocoaItem(new Item.Properties().stacksTo(16)));
 
+    public static final RegistryObject<Item> BIG_SNOWBALL_ITEM = ITEMS.register("big_snowball",
+            () -> new BigSnowballItem(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> SLEIGH_BELL = ITEMS.register("sleigh_bell",
+            () -> new SleighBellItem(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<EntityType<BigSnowball>> SNOWBALL_ENTITY = ENTITIES.register("big_snowball",
+            () -> EntityType.Builder.<BigSnowball>of(BigSnowball::new, MobCategory.MISC)
+                    .sized(0.45F, 0.43F).clientTrackingRange(8).updateInterval(2).build("christmas:big_snowball"));
+    public static final RegistryObject<EntityType<SantaSleigh>> SANTA_ENTITY = ENTITIES.register("santa_sleigh",
+            () -> EntityType.Builder.<SantaSleigh>of(SantaSleigh::new, MobCategory.MISC)
+                    .sized(2.0F, 2.0F).clientTrackingRange(12).updateInterval(2).build("christmas:santa_sleigh"));
+
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.christmas"))
             .icon(() -> new ItemStack(GIFT_BOX.get()))
@@ -97,6 +108,8 @@ public class ChristmasMod {
                 output.accept(STRING_LIGHTS.get());
                 output.accept(LONG_LIGHTS.get());
                 output.accept(MINI_TREE_ITEM.get());
+                output.accept(BIG_SNOWBALL_ITEM.get());
+                output.accept(SLEIGH_BELL.get());
             })
             .build());
 

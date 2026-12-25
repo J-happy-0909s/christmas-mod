@@ -22,5 +22,10 @@
   "entity.christmas.string_lights": "String Lights",
   "tooltip.christmas.lights": "Shift + right-click two points (max %s blocks)",
   "message.christmas.lights.too_far": "Too far (max %s blocks)",
-  "message.christmas.lights.next": "Pick the next point. Shift + right-click the air to stop."
+  "message.christmas.lights.next": "Pick the next point. Shift + right-click the air to stop.",
+  "item.christmas.big_snowball": "Big Snowball",
+  "item.christmas.sleigh_bell": "Sleigh Bell",
+  "entity.christmas.big_snowball": "Big Snowball",
+  "entity.christmas.santa_sleigh": "Santa's Sleigh",
+  "message.christmas.bell.day": "Santa only comes at night"
 }

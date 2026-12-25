@@ -11,5 +11,7 @@ public class ClientSetup {
     @SubscribeEvent
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ChristmasMod.LIGHTS_ENTITY.get(), StringLightsRenderer::new);
+        event.registerEntityRenderer(ChristmasMod.SNOWBALL_ENTITY.get(), BigSnowballRenderer::new);
+        event.registerEntityRenderer(ChristmasMod.SANTA_ENTITY.get(), SantaSleighRenderer::new);
     }
 }
